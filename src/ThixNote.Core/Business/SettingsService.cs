@@ -58,7 +58,10 @@ public static class SettingsService
         return Update(settings => settings with { NotesFolder = NoteLibrary.IsSamePath(full, AppPaths.DefaultNotesFolder) ? string.Empty : full });
     }
 
-    /// <summary>Things the app remembers by itself (window size, tabs, favourites, folded menu, compact view, zoom): no configuration lock.</summary>
+    /// <summary>The modes of the main window that are remembered (MatDesktop's MatWindowMode): never minimised.</summary>
+    private static readonly HashSet<string> WindowModes = new(StringComparer.Ordinal) { "Normal", "Maximized", "FullScreen" };
+
+    /// <summary>Things the app remembers by itself (window place, size and mode, tabs, favourites, folded menu, compact view, zoom): no configuration lock.</summary>
     public static AppSettings Remember(Func<AppSettings, AppSettings> change)
     {
         var current = SettingsStore.Read();
@@ -67,6 +70,9 @@ public static class SettingsService
         {
             WindowWidth = Math.Clamp(next.WindowWidth, 420, 4000),
             WindowHeight = Math.Clamp(next.WindowHeight, 320, 3000),
+            WindowX = next.WindowX,
+            WindowY = next.WindowY,
+            WindowMode = WindowModes.Contains(next.WindowMode) ? next.WindowMode : "Normal",
             IsSidebarCollapsed = next.IsSidebarCollapsed,
             IsListHidden = next.IsListHidden,
             IsCompactMode = next.IsCompactMode,
