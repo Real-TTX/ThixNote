@@ -14,7 +14,7 @@ in its general sync (app `note`). Installed by ThixLauncher, ThixNote signs in w
 (`SyncService.ConnectFromLauncherAsync` at start, `CloudHandoff` of the contract: used once, kept while the cloud does not answer). UI language German; code, comments and identifiers English. Formerly called **QuickNote** (`QuickNoteMigration`, the
 encryption magic `QNSEC1` stays for compatibility).
 
-Stack: **.NET 10**, C#, **Avalonia 11.3** with **MatDesktop 0.2.0** (the desktop toolkit of MatDesign), CommunityToolkit.Mvvm,
+Stack: **.NET 10**, C#, **Avalonia 11.3** with **MatDesktop 0.3.2** (the desktop toolkit of MatDesign), CommunityToolkit.Mvvm,
 Markdig (export), Markdown.Avalonia (preview). The sister project **ThixClip** (`../ThixClip`) is the reference for structure,
 setup, update and tests; MatDesign (`../MatDesign`, docs/DESKTOP.md) holds the rules DESK and SETUP that ThixNote follows
 (no tray: TRAY does not apply, closing the window ends ThixNote).
@@ -49,7 +49,7 @@ setup, update and tests; MatDesign (`../MatDesign`, docs/DESKTOP.md) holds the r
   zip and the dmg. `scripts/Capture-Window.ps1` takes a picture of a real window (needs a screen).
 - Icons: `dotnet run --project tools/IconGen -- .` renders `assets/logo/*.svg` into `assets/icons` (PNG, ICO, ICNS); copy the
   app icon and logo into `src/ThixNote/Assets` when they change.
-- **MatDesktop** (`src/ThixNote/MatDesktop/`) is a COPY from MatDesign (branch `feature/desktop-and-services`,
+- **MatDesktop** (`src/ThixNote/MatDesktop/`) is a COPY from MatDesign (branch `dev`,
   `src/MatDesktop`): never edit it here. Change it in MatDesign and copy again with
   `node tools/matdesktop-copy.js <path>/ThixNote/src/ThixNote`; `UiTests.The_copy_of_MatDesktop_is_unchanged` holds the
   files to `matdesktop.version`. An icon the sprite lacks is added to MatDesign first.
