@@ -14,7 +14,7 @@ in its general sync (app `note`). Installed by ThixLauncher, ThixNote signs in w
 (`SyncService.ConnectFromLauncherAsync` at start, `CloudHandoff` of the contract: used once, kept while the cloud does not answer). UI language German; code, comments and identifiers English. Formerly called **QuickNote** (`QuickNoteMigration`, the
 encryption magic `QNSEC1` stays for compatibility).
 
-Stack: **.NET 10**, C#, **Avalonia 11.3** with **MatDesktop 0.3.2** (the desktop toolkit of MatDesign), CommunityToolkit.Mvvm,
+Stack: **.NET 10**, C#, **Avalonia 11.3** with **MatDesktop 0.4.0** (the desktop toolkit of MatDesign), CommunityToolkit.Mvvm,
 Markdig (export), Markdown.Avalonia (preview). The sister project **ThixClip** (`../ThixClip`) is the reference for structure,
 setup, update and tests; MatDesign (`../MatDesign`, docs/DESKTOP.md) holds the rules DESK and SETUP that ThixNote follows
 (no tray: TRAY does not apply, closing the window ends ThixNote).
@@ -62,7 +62,7 @@ setup, update and tests; MatDesign (`../MatDesign`, docs/DESKTOP.md) holds the r
 
 ```
 src/ThixNote.Core       (no UI) models, business layer (static classes), infrastructure
-  Models/               NoteFile, AppSettings (record: notes folder, tabs, favourites, window, compact view, theme, zoom, word
+  Models/               NoteFile, AppSettings (record: notes folder, tabs, favourites, window – WindowX / WindowY / WindowWidth / WindowHeight / WindowMode, MatDesktop's MatWindowPlacement –, compact view, theme, zoom, word
                         wrap, updates, Cloud = CloudSettings: server, user, device, protected token – only SyncService writes it),
                         Exceptions (BusinessException with Field, InvalidPassword, InvalidNoteFile), ExportFormat, EncryptionKey
   Business/             NoteLibrary (files, folders, rename, trash), NoteContent (read/write/protect/unprotect), NoteEncryption,
@@ -99,7 +99,9 @@ src/ThixNote            (Avalonia app)
                         line (NoteFilesIn) open as tabs, single instance (CreateSingleInstance: a second start hands its notes
                         to the running one – UiTests hold it), UpdateCoordinator;
                         ExitApplication saves and starts a downloaded update; InstallUpdateNowAsync
-  MainWindow            MatWindow: MatTitleBar (logo + word mark, the TABS of NotesPage), MatNav (Alle Notizen,
+  MainWindow            MatWindow, starts where it was (MatWindow.RestorePlacement: off the screens connected now centred in its default size, maximised or full screen again
+                        on the screen where it was – else the primary one – with normal bounds that fit; PlacementChanged → SettingsService.Remember);
+                        MatTitleBar (logo + word mark, the TABS of NotesPage), MatNav (Alle Notizen,
                         Favoriten, the folders, Settings; foot: new folder, notes folder, the cloud state -> Einstellungen › Cloud;
                         version = About), page host; hands the sync's NotesChanged to NotesViewModel; ALL shortcuts
                         (OnPreviewKeyDown); ApplyLayout switches to the Notepad layout (compact view, or below 900 px)
