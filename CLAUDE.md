@@ -49,7 +49,7 @@ setup, update and tests; MatDesign (`../MatDesign`, docs/DESKTOP.md) holds the r
   zip and the dmg. `scripts/Capture-Window.ps1` takes a picture of a real window (needs a screen).
 - Icons: `dotnet run --project tools/IconGen -- .` renders `assets/logo/*.svg` into `assets/icons` (PNG, ICO, ICNS); copy the
   app icon and logo into `src/ThixNote/Assets` when they change.
-- **MatDesktop** (`src/ThixNote/MatDesktop/`) is a COPY from MatDesign (branch `feature/desktop-and-services`,
+- **MatDesktop** (`src/ThixNote/MatDesktop/`) is a COPY from MatDesign (branch `dev`,
   `src/MatDesktop`): never edit it here. Change it in MatDesign and copy again with
   `node tools/matdesktop-copy.js <path>/ThixNote/src/ThixNote`; `UiTests.The_copy_of_MatDesktop_is_unchanged` holds the
   files to `matdesktop.version`. An icon the sprite lacks is added to MatDesign first.
