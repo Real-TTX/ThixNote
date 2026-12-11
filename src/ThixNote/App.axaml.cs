@@ -45,6 +45,10 @@ public partial class App : Application
         // ThixNote speaks German, the texts of MatDesktop (title bar, menu, setup) too.
         MatText.Language = "de";
         MatTheme.Install(this, new MatThemeOptions(Accent) { Icon = Ui.AppIcon });
+        // the menu of the program on macOS (instead of "About Avalonia"): Über ThixNote = the About page, Einstellungen … = the settings page (the window comes to the front first)
+        MatAppMenu.Install(this, "ThixNote",
+            about: () => { ShowMainWindow([]); _mainWindow?.ShowAbout(); },
+            settings: () => { ShowMainWindow([]); _mainWindow?.ShowSettings(); });
 
         // What only ThixNote has (tabs, editor, note list), after the theme so that it wins where it says something.
         Styles.Add(new StyleInclude(new Uri("avares://ThixNote/App.axaml")) { Source = new Uri("avares://ThixNote/Themes/ThixNoteControls.axaml") });

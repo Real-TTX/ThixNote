@@ -14,7 +14,7 @@ in its general sync (app `note`). Installed by ThixLauncher, ThixNote signs in w
 (`SyncService.ConnectFromLauncherAsync` at start, `CloudHandoff` of the contract: used once, kept while the cloud does not answer). UI language German; code, comments and identifiers English. Formerly called **QuickNote** (`QuickNoteMigration`, the
 encryption magic `QNSEC1` stays for compatibility).
 
-Stack: **.NET 10**, C#, **Avalonia 11.3** with **MatDesktop 0.4.0** (the desktop toolkit of MatDesign), CommunityToolkit.Mvvm,
+Stack: **.NET 10**, C#, **Avalonia 11.3** with **MatDesktop 0.5.1** (the desktop toolkit of MatDesign), CommunityToolkit.Mvvm,
 Markdig (export), Markdown.Avalonia (preview). The sister project **ThixClip** (`../ThixClip`) is the reference for structure,
 setup, update and tests; MatDesign (`../MatDesign`, docs/DESKTOP.md) holds the rules DESK and SETUP that ThixNote follows
 (no tray: TRAY does not apply, closing the window ends ThixNote).
@@ -53,6 +53,8 @@ setup, update and tests; MatDesign (`../MatDesign`, docs/DESKTOP.md) holds the r
   `src/MatDesktop`): never edit it here. Change it in MatDesign and copy again with
   `node tools/matdesktop-copy.js <path>/ThixNote/src/ThixNote`; `UiTests.The_copy_of_MatDesktop_is_unchanged` holds the
   files to `matdesktop.version`. An icon the sprite lacks is added to MatDesign first.
+  The macOS menu of the program is MatDesktop's (`UseMatAppMenu()` in `Program.BuildAvaloniaApp`, `MatAppMenu.Install` in `App.Initialize`):
+  "Über ThixNote" opens the About page, "Einstellungen …" (⌘,) the settings page – both bring the main window to the front first.
 - **MatCloud contract** (`src/ThixNote.Core/MatCloud/`: routes, DTOs, limits, JSON options, `MatCloudClient`) is a COPY from
   MatCloud (`src/MatCloud.Contract`): never edit it here. Copy it again with
   `node ../MatCloud/tools/contract-copy.js src/ThixNote.Core`; `SyncTests.The_copy_of_the_MatCloud_contract_is_unchanged` holds the
