@@ -35,7 +35,7 @@ public static class NoteExporter
         var safeTitle = System.Net.WebUtility.HtmlEncode(title);
         const string style =
             "body{font-family:Georgia,serif;max-width:46rem;margin:3rem auto;padding:0 1rem;line-height:1.65;color:#2b2623}" +
-            "blockquote{border-left:3px solid #db4c3f;margin-left:0;padding-left:1rem;font-style:italic}" +
+            "blockquote{border-left:3px solid #ca8a04;margin-left:0;padding-left:1rem;font-style:italic}" +
             "code{background:#f5eeea;padding:.1em .3em;border-radius:4px}";
         return $"<!DOCTYPE html>\n<html lang=\"de\"><head><meta charset=\"utf-8\"><title>{safeTitle}</title>\n<style>{style}</style>\n</head><body>\n{body}\n</body></html>\n";
     }

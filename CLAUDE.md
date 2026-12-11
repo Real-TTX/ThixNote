@@ -132,7 +132,8 @@ tests/ThixNote.Tests    see above (FakeCloud = MatCloud in memory, SyncTests)
   permission checks (AccessGuard, AccessPolicy) live in the business layer. Errors are `BusinessException(message, field)`;
   the settings page shows them at the `MatFormField` whose `controls:FormErrors.Field` is that field.
 - **Colours only from MatDesktop's theme** (DESK-02): `{DynamicResource Mat.Surface}` … in XAML, `control.Use(property, key)` in
-  code; the only literal is `App.Accent` (#DB4C3F, the red of the mark). `UiTests.No_window_writes_a_colour_of_its_own` checks it.
+  code; the only literals are `App.Accent` (#8C5F08) and `App.AccentText` (#9E6C0E), the gold of the icon (#CA8A04) dark enough for
+  white text on it and for text on white. `UiTests.No_window_writes_a_colour_of_its_own` checks it.
   Icons are MatDesktop's (`<mat:MatIcon Icon="lock"/>`); B, I, S and "1." in the format bar are letters on purpose.
 - The version reads `Version x · channel` everywhere (MatVersion, SETUP-07). Icon-only buttons get `AutomationProperties.Name`
   and a tooltip naming the shortcut (`Ui.Shortcut`).

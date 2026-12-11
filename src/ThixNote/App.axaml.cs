@@ -22,8 +22,14 @@ namespace ThixNote;
 /// </summary>
 public partial class App : Application
 {
-    /// <summary>ThixNote's accent (IDENT-01, the red of its mark): MatDesktop derives every accent token of light and dark from it.</summary>
-    public const string Accent = "#DB4C3F";
+    /// <summary>
+    /// ThixNote's accent (IDENT-01): the gold of its icon (Matthix.Apps docs/ICONS.md) as dark as a fill that carries white text needs (4.5:1 and more);
+    /// MatDesktop derives every other accent token of light and dark from it.
+    /// </summary>
+    public const string Accent = "#8C5F08";
+
+    /// <summary>The accent as text and symbols on a light surface (4.5:1 and more on white), nearer the gold of the icon than the derived one.</summary>
+    public const string AccentText = "#9E6C0E";
 
     private IClassicDesktopStyleApplicationLifetime? _desktop;
     private MatSingleInstance? _instance;
@@ -44,7 +50,7 @@ public partial class App : Application
 
         // ThixNote speaks German, the texts of MatDesktop (title bar, menu, setup) too.
         MatText.Language = "de";
-        MatTheme.Install(this, new MatThemeOptions(Accent) { Icon = Ui.AppIcon });
+        MatTheme.Install(this, new MatThemeOptions(Accent, AccentText: AccentText) { Icon = Ui.AppIcon });
         // the menu of the program on macOS (instead of "About Avalonia"): Über ThixNote = the About page, Einstellungen … = the settings page (the window comes to the front first)
         MatAppMenu.Install(this, "ThixNote",
             about: () => { ShowMainWindow([]); _mainWindow?.ShowAbout(); },
