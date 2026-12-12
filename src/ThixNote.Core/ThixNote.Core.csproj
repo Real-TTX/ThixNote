@@ -12,6 +12,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ThixNote.Domain\ThixNote.Domain.csproj" />
+    <Using Include="ThixNote.Domain" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="ThixNote.Tests" />
     <InternalsVisibleTo Include="ThixNote" />
   </ItemGroup>

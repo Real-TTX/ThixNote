@@ -45,8 +45,8 @@ public sealed record NoteChange(string? OldPath, string? NewPath, bool ContentCh
 /// </summary>
 internal static class NoteSync
 {
-    public const string NotesCollection = "notes";
-    public const string FoldersCollection = "folders";
+    public const string NotesCollection = NoteItems.NotesCollection;
+    public const string FoldersCollection = NoteItems.FoldersCollection;
 
     /// <summary>The characters of data one push carries at most (the cloud takes 32 MB per push; JSON escapes some characters).</summary>
     private const long MaxBatchChars = 16_000_000;
@@ -770,13 +770,13 @@ internal static class NoteSync
             if (IsEncrypted(file.Relative))
             {
                 var bytes = File.ReadAllBytes(file.FullPath);
-                data = JsonSerializer.Serialize(new NoteData(file.Relative, null, Convert.ToBase64String(bytes)), CloudContract.Json);
+                data = NoteItems.Serialize(new NoteData(file.Relative, null, Convert.ToBase64String(bytes)));
                 hash = Sha256(bytes);
             }
             else
             {
                 var text = File.ReadAllText(file.FullPath);
-                data = JsonSerializer.Serialize(new NoteData(file.Relative, text, Unprotected: unprotected ? true : null), CloudContract.Json);
+                data = NoteItems.Serialize(new NoteData(file.Relative, text, Unprotected: unprotected ? true : null));
                 hash = Sha256(Encoding.UTF8.GetBytes(text));
             }
         }
@@ -850,17 +850,15 @@ internal static class NoteSync
         ? Sha256(File.ReadAllBytes(full))
         : Sha256(Encoding.UTF8.GetBytes(File.ReadAllText(full)));
 
-    private static string HashOf(NoteData data) => data.Bytes is { } bytes
-        ? Sha256(Convert.FromBase64String(bytes))
-        : Sha256(Encoding.UTF8.GetBytes(data.Content ?? string.Empty));
+    private static string HashOf(NoteData data) => NoteItems.HashOf(data);
 
-    private static string Sha256(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
+    private static string Sha256(byte[] bytes) => NoteItems.HashOf(bytes);
 
     private static NoteData? ParseData(SyncItemDto item)
     {
         try
         {
-            var data = item.Data is null ? null : JsonSerializer.Deserialize<NoteData>(item.Data, CloudContract.Json);
+            var data = NoteItems.Parse(item.Data);
             if (data is null || (data.Bytes is null) == (data.Content is null))
             {
                 return null;
@@ -982,11 +980,3 @@ internal static class NoteSync
 /// <summary>One item to push, with what it was read from (path, hash, size, time) to confirm it afterwards; <see cref="Unprotected"/>: it carries the marker.</summary>
 internal sealed record PendingItem(SyncItemDto Item, string? Here = null, string? Hash = null, long Length = -1, DateTime WriteTimeUtc = default, bool Unprotected = false);
 
-/// <summary>
-/// The data of a note in the cloud: its path and its text, or the encrypted bytes of a protected note (base64).
-/// <see cref="Unprotected"/> (<c>"unprotected":true</c>, left out otherwise) goes only with the one push of a plain note whose
-/// protection the person removed ("Schutz aufheben") while the cloud had it protected: MatCloud's Note module refuses a plain
-/// version of a protected note without it (and keeps it on the note's later plain states), and ThixNote never writes a
-/// protected file as plain text for a version without it.
-/// </summary>
-internal sealed record NoteData(string Path, string? Content = null, string? Bytes = null, bool? Unprotected = null);

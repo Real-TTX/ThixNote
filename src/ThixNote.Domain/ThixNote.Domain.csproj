@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ThixNote.Domain: the domain of ThixNote, once for the desktop app and MatCloud's module Note – the encryption of a protected note (.txts:
+    "QNSEC1", PBKDF2-SHA256, AES-256-GCM) and the items of the general sync (NoteData, its JSON, the content hash). ThixNote takes it as a project,
+    MatCloud as the NuGet package ThixNote.Domain from GitHub Packages (MatDesign docs/DOMAIN-PACKAGES.md). No files, no UI, no reflection (the JSON
+    is source-generated: trimmable, IsAotCompatible). The fixtures (Fixtures/encryption.json, packed under fixtures/) are the cases MatCloud's
+    browser code (note-crypt-core.js) must pass too.
+
+    The version is set here by hand (SemVer): CI (.github/workflows/domain.yml) publishes a version that is not published yet and tags it
+    ThixNote.Domain/v<version>; a change of this folder without a new version fails the run.
+  -->
+  <PropertyGroup>
+    <RootNamespace>ThixNote.Domain</RootNamespace>
+    <AssemblyName>ThixNote.Domain</AssemblyName>
+
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+
+    <IsPackable>true</IsPackable>
+    <PackageId>ThixNote.Domain</PackageId>
+    <Description>The domain of ThixNote: the encryption of protected notes and the items of MatCloud's general sync.</Description>
+    <RepositoryUrl>https://github.com/Real-TTX/ThixNote</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/Real-TTX/ThixNote/tree/main/src/ThixNote.Domain</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ThixNote.Domain.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="Fixtures\*.json" Pack="true" PackagePath="fixtures\" />
+  </ItemGroup>
+
+</Project>

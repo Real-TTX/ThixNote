@@ -76,4 +76,8 @@
     <EmbeddedResource Include="Assets\thixnote-document.ico" LogicalName="thixnote-document.ico" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Using Include="ThixNote.Domain" />
+  </ItemGroup>
+
 </Project>

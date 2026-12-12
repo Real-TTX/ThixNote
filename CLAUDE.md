@@ -63,11 +63,17 @@ setup, update and tests; MatDesign (`../MatDesign`, docs/DESKTOP.md) holds the r
 ## Map
 
 ```
+src/ThixNote.Domain     the domain package (MatDesign docs/DOMAIN-PACKAGES.md; this repository takes it as a project, MatCloud's module Note as the
+                        NuGet package): NoteEncryption (+ EncryptionKey, InvalidPasswordException, InvalidNoteFileException: .txts = "QNSEC1" |
+                        iterations | salt | nonce | tag | ciphertext), NoteItems + NoteData (the items of the general sync: collections, source-generated
+                        JSON, content hash), Fixtures/encryption.json (MatCloud's browser code, note-crypt-core.js, passes it too). A change needs a
+                        new <Version> in ThixNote.Domain.csproj (.github/workflows/domain.yml publishes it, tag ThixNote.Domain/v<version>), then
+                        ThixNoteDomainVersion in MatCloud. Tests: tests/ThixNote.Domain.Tests (THIXNOTE_WRITE_FIXTURES=1 writes the fixtures anew).
 src/ThixNote.Core       (no UI) models, business layer (static classes), infrastructure
   Models/               NoteFile, AppSettings (record: notes folder, tabs, favourites, window – WindowX / WindowY / WindowWidth / WindowHeight / WindowMode, MatDesktop's MatWindowPlacement –, compact view, theme, zoom, word
                         wrap, updates, Cloud = CloudSettings: server, user, device, protected token – only SyncService writes it),
-                        Exceptions (BusinessException with Field, InvalidPassword, InvalidNoteFile), ExportFormat, EncryptionKey
-  Business/             NoteLibrary (files, folders, rename, trash), NoteContent (read/write/protect/unprotect), NoteEncryption,
+                        Exceptions (BusinessException with Field), ExportFormat
+  Business/             NoteLibrary (files, folders, rename, trash), NoteContent (read/write/protect/unprotect; the encryption is ThixNote.Domain's),
                         EncryptionSession (keys of unlocked notes in memory), AccessGuard (permission checks), NoteExporter,
                         LegacyNotes (GUID-named notes of the very first build), QuickNoteMigration, SampleNotes (tests, snapshots),
                         SettingsService (Update: checked + LockConfiguration; Remember: what the app remembers), AccessPolicy

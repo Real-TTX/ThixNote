@@ -29,4 +29,8 @@
     <ProjectReference Include="..\..\src\ThixNote.Core\ThixNote.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Using Include="ThixNote.Domain" />
+  </ItemGroup>
+
 </Project>

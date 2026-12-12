@@ -1,13 +1,12 @@
 using System.Security.Cryptography;
 using System.Text;
-using ThixNote.Core.Models;
-
-namespace ThixNote.Core.Business;
+namespace ThixNote.Domain;
 
 /// <summary>
 /// Password based encryption for .txts files.
 /// Layout: magic "QNSEC1" | iterations (int32) | salt (16) | nonce (12) | tag (16) | ciphertext.
-/// Key derivation: PBKDF2-SHA256, cipher: AES-256-GCM. Every save uses a fresh random nonce.
+/// Key derivation: PBKDF2-SHA256, cipher: AES-256-GCM. Every save uses a fresh random nonce. The same format is read and written in the browser by
+/// MatCloud's module Note (note-crypt-core.js), held to this code by the fixtures (Fixtures/encryption.json).
 /// </summary>
 public static class NoteEncryption
 {
@@ -31,9 +30,11 @@ public static class NoteEncryption
         return new EncryptionKey(salt, DeriveKey(password, salt, DefaultIterations), DefaultIterations);
     }
 
-    public static byte[] Encrypt(string plainText, EncryptionKey key)
+    public static byte[] Encrypt(string plainText, EncryptionKey key) => Encrypt(plainText, key, RandomNumberGenerator.GetBytes(NonceSize));
+
+    /// <summary>Encrypts with a given nonce (the fixtures: the same input gives the same file).</summary>
+    internal static byte[] Encrypt(string plainText, EncryptionKey key, byte[] nonce)
     {
-        var nonce = RandomNumberGenerator.GetBytes(NonceSize);
         var plainBytes = Encoding.UTF8.GetBytes(plainText);
         var cipherBytes = new byte[plainBytes.Length];
         var tag = new byte[TagSize];
@@ -113,8 +114,20 @@ public static class NoteEncryption
         return Encoding.UTF8.GetString(plainBytes);
     }
 
-    private static byte[] DeriveKey(string password, byte[] salt, int iterations)
+    internal static byte[] DeriveKey(string password, byte[] salt, int iterations)
         => Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, HashAlgorithmName.SHA256, KeySize);
 
     private sealed record FileHeader(int Iterations, byte[] Salt, byte[] Nonce, byte[] Tag);
 }
+
+/// <summary>Key material of an unlocked encrypted note. Only the derived key is kept, never the password.</summary>
+public sealed record EncryptionKey(byte[] Salt, byte[] Key, int Iterations);
+
+/// <summary>The password does not open the note (or its file was changed).</summary>
+public sealed class InvalidPasswordException : Exception
+{
+    public InvalidPasswordException() : base("Das Kennwort ist falsch oder die Datei ist beschädigt.") { }
+}
+
+/// <summary>The bytes are no encrypted note of this format.</summary>
+public sealed class InvalidNoteFileException(string message) : Exception(message);
