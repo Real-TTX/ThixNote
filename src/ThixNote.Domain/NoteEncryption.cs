@@ -79,9 +79,16 @@ public static class NoteEncryption
     public static bool LooksEncrypted(byte[] fileContent)
         => fileContent.Length >= Magic.Length && fileContent.AsSpan(0, Magic.Length).SequenceEqual(Magic);
 
+    /// <summary>
+    /// Whether the bytes are a protected note of this format: the magic, a whole header and a positive number of iterations. Nothing is derived or decrypted –
+    /// what a server checks before it keeps a file it must never open (MatNote, MatCloud). A file that is well-formed may still not open: the password decides.
+    /// </summary>
+    public static bool IsWellFormed(byte[]? fileContent)
+        => fileContent is not null && fileContent.Length >= HeaderSize && LooksEncrypted(fileContent) && BitConverter.ToInt32(fileContent, Magic.Length) > 0;
+
     private static FileHeader ReadHeader(byte[] fileContent)
     {
-        if (fileContent.Length < HeaderSize || !LooksEncrypted(fileContent))
+        if (!IsWellFormed(fileContent))
         {
             throw new InvalidNoteFileException("Keine gültige verschlüsselte ThixNote-Datei.");
         }

@@ -35,7 +35,8 @@ public sealed class EncryptionFixtureTests
             ["refused"] = new JsonArray(
                 new JsonObject { ["why"] = "wrong password", ["password"] = "falsch", ["file"] = (string)Case(0, "geheim", 1000, "Hallo Welt")["file"]!, ["error"] = "password" },
                 new JsonObject { ["why"] = "no magic", ["password"] = "geheim", ["file"] = Convert.ToBase64String(Encoding.UTF8.GetBytes("Hallo Welt, kein Schutz")), ["error"] = "format" },
-                new JsonObject { ["why"] = "too short", ["password"] = "geheim", ["file"] = Convert.ToBase64String("QNSEC1"u8.ToArray()), ["error"] = "format" }),
+                new JsonObject { ["why"] = "too short", ["password"] = "geheim", ["file"] = Convert.ToBase64String("QNSEC1"u8.ToArray()), ["error"] = "format" },
+                new JsonObject { ["why"] = "no iterations", ["password"] = "geheim", ["file"] = Convert.ToBase64String(NoIterations()), ["error"] = "format" }),
         };
 
         var text = expected.ToJsonString(Write).Replace("\r\n", "\n", StringComparison.Ordinal) + "\n";
@@ -57,9 +58,15 @@ public sealed class EncryptionFixtureTests
             Assert.Equal((int)c["iterations"]!, key.Iterations);
         }
 
+        foreach (var c in file["cases"]!.AsArray())
+        {
+            Assert.True(NoteEncryption.IsWellFormed(Convert.FromBase64String((string)c!["file"]!)));
+        }
+
         foreach (var r in file["refused"]!.AsArray())
         {
             var bytes = Convert.FromBase64String((string)r!["file"]!);
+            Assert.Equal((string)r["error"]! == "password", NoteEncryption.IsWellFormed(bytes));
             if ((string)r["error"]! == "password")
             {
                 Assert.Throws<InvalidPasswordException>(() => NoteEncryption.Decrypt(bytes, (string)r["password"]!));
@@ -69,6 +76,24 @@ public sealed class EncryptionFixtureTests
                 Assert.Throws<InvalidNoteFileException>(() => NoteEncryption.Decrypt(bytes, (string)r["password"]!));
             }
         }
+    }
+
+    /// <summary>A whole header with 0 iterations: no key can be derived from it, so it is no protected note.</summary>
+    private static byte[] NoIterations()
+    {
+        var bytes = new byte[6 + 4 + 16 + 12 + 16 + 4];
+        "QNSEC1"u8.CopyTo(bytes);
+        return bytes;
+    }
+
+    [Fact]
+    public void Well_formed_is_the_whole_header_with_iterations_and_nothing_is_derived()
+    {
+        Assert.False(NoteEncryption.IsWellFormed(null));
+        Assert.False(NoteEncryption.IsWellFormed([]));
+        Assert.False(NoteEncryption.IsWellFormed(NoIterations()));
+        Assert.True(NoteEncryption.IsWellFormed(NoteEncryption.Encrypt("x", NoteEncryption.CreateKey("p"))));
+        Assert.Throws<InvalidNoteFileException>(() => NoteEncryption.Decrypt(NoIterations(), "geheim"));
     }
 
     [Fact]

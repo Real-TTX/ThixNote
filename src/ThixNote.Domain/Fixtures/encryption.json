@@ -60,6 +60,12 @@
       "password": "geheim",
       "file": "UU5TRUMx",
       "error": "format"
+    },
+    {
+      "why": "no iterations",
+      "password": "geheim",
+      "file": "UU5TRUMxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+      "error": "format"
     }
   ]
 }
